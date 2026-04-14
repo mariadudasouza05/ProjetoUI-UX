@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="StyleSync — Seu estilo, sincronizado com você.">
+  <meta name="theme-color" content="#FF4FA3">
+  <title>StyleSync</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <!--
+    ╔══════════════════════════════════╗
+    ║   PHONE FRAME (container visual) ║
+    ╚══════════════════════════════════╝
+  -->
+  <div class="phone-frame" role="main" aria-label="Aplicativo StyleSync">
+    <div class="phone-frame__notch" aria-hidden="true"></div>
+
+    <!-- ════════════════════════════════════
+         TELA 1 — LOGIN
+    ════════════════════════════════════ -->
+    <section class="screen screen--active"
+             id="screen-login"
+             data-screen="login"
+             aria-label="Tela de Login">
+
+      <div class="screen__body">
+
+        <!-- Logo -->
+        <header class="login__logo-area">
+          <div class="logo">
+            <svg class="logo__icon" viewBox="0 0 80 80" fill="none" aria-label="StyleSync logo">
+              <path d="M40 16 C40 10 34 7 29 10 C26 12 27 17 31 17"
+                    stroke="var(--color-pink)" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M40 18 L40 26 L9 52 C7 54 8.5 58 12 58 L68 58 C71.5 58 73 54 71 52 L40 26"
+                    stroke="var(--color-pink)" stroke-width="3.2"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M40 37 C40 37 33 32.5 29.5 36 C26 39.5 28 46 40 51
+                       C52 46 54 39.5 50.5 36 C47 32.5 40 37 40 37Z"
+                    fill="var(--color-pink)"/>
+            </svg>
+            <div class="logo__wordmark" aria-label="StyleSync">
+              <span class="logo__style">Style</span><span class="logo__sync">Sync</span>
+            </div>
+            <p class="logo__tagline">Seu estilo, sincronizado com você.</p>
+          </div>
+        </header>
+
+        <!-- Form -->
+        <div class="login__form-area">
+          <h1 class="login__title">Bem-vinda de volta! 💗</h1>
+          <p class="login__desc">Entre para continuar montando seus looks</p>
+
+          <!-- E-mail -->
+          <div class="form-field">
+            <div class="form-field__wrapper">
+              <svg class="form-field__icon form-field__icon--left" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+              <input class="form-field__input"
+                     type="email"
+                     id="input-email"
+                     placeholder="seu@email.com"
+                     autocomplete="email"
+                     aria-label="E-mail">
+            </div>
+          </div>
+
+          <!-- Senha -->
+          <div class="form-field">
+            <div class="form-field__wrapper">
+              <svg class="form-field__icon form-field__icon--left" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              <input class="form-field__input"
+                     type="password"
+                     id="input-password"
+                     placeholder="••••••••"
+                     autocomplete="current-password"
+                     aria-label="Senha">
+              <button class="form-field__toggle-btn"
+                      type="button"
+                      aria-label="Mostrar/ocultar senha"
+                      data-action="toggle-password">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button class="login__forgot-link" type="button">Esqueceu sua senha?</button>
+
+          <button class="btn btn--primary btn--full"
+                  type="button"
+                  data-nav="home"
+                  aria-label="Entrar na conta">
+            Entrar
+          </button>
+
+          <!-- Divisor social -->
+          <div class="login__divider" aria-hidden="true">
+            <span>ou continue com</span>
+          </div>
+
+          <div class="login__social" role="group" aria-label="Login social">
+            <button class="social-btn" type="button" aria-label="Entrar com Google">
+              <svg viewBox="0 0 24 24" aria-hidden="true" width="24" height="24">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+              </svg>
+            </button>
+            <button class="social-btn" type="button" aria-label="Entrar com Apple">
+              <svg viewBox="0 0 24 24" fill="#111111" aria-hidden="true" width="24" height="24">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+              </svg>
+            </button>
+            <button class="social-btn" type="button" aria-label="Entrar com Facebook">
+              <svg viewBox="0 0 24 24" fill="#1877F2" aria-hidden="true" width="24" height="24">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+            </button>
+          </div>
+
+          <p class="login__footer">
+            Não tem uma conta?
+            <a href="#" class="link--pink" onclick="return false">Criar conta</a>
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════
+         TELA 2 — HOME
+    ════════════════════════════════════ -->
+    <section class="screen"
+             id="screen-home"
+             data-screen="home"
+             aria-label="Tela Inicial"
+             hidden>
+
+      <!-- Status bar -->
+      <div class="status-bar" aria-hidden="true">
+        <span class="status-bar__time">9:41</span>
+        <div class="status-bar__icons">
+          <svg viewBox="0 0 18 12" width="18" height="12"><rect x="0" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="4.5" y="2" width="3" height="10" rx="1" fill="currentColor"/><rect x="9" y="0" width="3" height="12" rx="1" fill="currentColor"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="currentColor" opacity=".3"/></svg>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 6l4.5 4.5L12 4l6.5 6.5L23 6 12 17z"/></svg>
+          <svg viewBox="0 0 25 13" width="25" height="13"><rect x=".5" y=".5" width="21" height="12" rx="3.5" stroke="currentColor" fill="none"/><rect x="2" y="2" width="15" height="9" rx="2" fill="currentColor"/><path d="M23 4.5v4a2 2 0 0 0 0-4z" fill="currentColor"/></svg>
+        </div>
+      </div>
+
+      <div class="screen__body">
+
+        <!-- Top bar -->
+        <div class="home__topbar">
+          <div class="home__greeting">
+            <h2 class="home__greeting-name">Olá, Duda! 🧡</h2>
+            <p class="home__greeting-sub">Pronta para criar um look incrível hoje?</p>
+          </div>
+          <button class="icon-btn" type="button" aria-label="Notificações">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Hero banner -->
+        <div class="hero-card" data-nav="montar" role="button" tabindex="0" aria-label="Acessar montar look">
+          <div class="hero-card__copy">
+            <h3 class="hero-card__title">Monte<br>seu look</h3>
+            <p class="hero-card__desc">Combine suas peças<br>favoritas em tempo real.</p>
+            <button class="btn btn--white" type="button" data-nav="montar">Começar</button>
+          </div>
+          <figure class="hero-card__figure" aria-hidden="true">
+            <!-- SVG mannequin decorativo -->
+            <svg width="78" height="116" viewBox="0 0 78 116" fill="none">
+              <circle cx="39" cy="14" r="12" fill="rgba(255,255,255,.92)"/>
+              <path d="M23 32Q17 40 20 63L30 63L30 98L38 98L38 63L40 63L40 98L48 98L48 63L58 63Q61 40 55 32Q47 25 39 25Q31 25 23 32Z" fill="rgba(255,255,255,.88)"/>
+              <path d="M20 35Q9 43 7 59L18 61Q19 47 25 41Z" fill="rgba(255,255,255,.6)"/>
+              <path d="M58 35Q69 43 71 59L60 61Q59 47 53 41Z" fill="rgba(255,255,255,.6)"/>
+              <path d="M22 46Q10 64 14 86L64 86Q68 64 56 46Z" fill="#FFB3D4" opacity=".7"/>
+            </svg>
+          </figure>
+        </div>
+
+        <!-- Looks populares -->
+        <div class="section-header">
+          <h3 class="section-header__title">Looks populares</h3>
+          <button class="section-header__link" type="button">Ver tudo</button>
+        </div>
+        <ul class="h-scroll" role="list" aria-label="Looks populares">
+          <li class="look-card" role="listitem">
+            <figure class="look-card__figure">
+              <img class="look-card__img"
+                   src="./assets/images/looks/Casual.jpg"
+                   alt="Look Casual — estilo do dia a dia"
+                   loading="lazy"
+                   width="96" height="128">
+            <p class="look-card__name">Casual</p>
+            <p class="look-card__sub">Do dia a dia</p>
+          </li>
+          <li class="look-card" role="listitem">
+            <figure class="look-card__figure">
+              <img class="look-card__img"
+                   src="./assets/images/looks/Street.jpg"
+                   alt="Look Street — estilo urbano"
+                   loading="lazy"
+                   width="96" height="128">
+            </figure>
+            <p class="look-card__name">Street</p>
+            <p class="look-card__sub">Estiloso</p>
+          </li>
+          <li class="look-card" role="listitem">
+            <figure class="look-card__figure">
+              <img class="look-card__img"
+                   src="./assets/images/looks/Elegante.jpg"
+                   alt="Look Elegante — para ocasiões especiais"
+                   loading="lazy"
+                   width="96" height="128">
+            </figure>
+            <p class="look-card__name">Elegante</p>
+            <p class="look-card__sub">Para ocasiões</p>
+          </li>
+          <li class="look-card" role="listitem">
+            <figure class="look-card__figure">
+              <img class="look-card__img"
+                   src="./assets/images/looks/Party.jpg"
+                   alt="Look Party — para baladas"
+                   loading="lazy"
+                   width="96" height="128">
+            </figure>
+            <p class="look-card__name">Party</p>
+            <p class="look-card__sub">Balada</p>
+          </li>
+        </ul>
+
+        <!-- Inspire-se -->
+        <div class="section-header">
+          <h3 class="section-header__title">Inspire-se</h3>
+          <button class="section-header__link" type="button">Ver tudo</button>
+        </div>
+        <p class="section-sub">Novos looks todos os dias</p>
+        <ul class="h-scroll h-scroll--inspire" role="list" aria-label="Looks para inspiração">
+          <li class="inspire-card" role="listitem">
+            <img src="./assets/images/inspire/InspiracaoLook1.jpg" alt="Look inspiração 1" loading="lazy" width="120" height="160">
+          </li>
+          <li class="inspire-card" role="listitem">
+            <img src="./assets/images/inspire/InspiracaoLook2.jpg" alt="Look inspiração 2" loading="lazy" width="120" height="160">
+          </li>
+          <li class="inspire-card" role="listitem">
+            <img src="./assets/images/inspire/InspiracaoLook3.jpg" alt="Look inspiração 3" loading="lazy" width="120" height="160">
+          </li>
+          <li class="inspire-card" role="listitem">
+            <img src="./assets/images/inspire/InspiracaoLook4.jpg" alt="Look inspiração 4" loading="lazy" width="120" height="160">
+          </li>
+        </ul>
+
+      </div><!-- .screen__body -->
+
+      <!-- Nav -->
+      <nav class="bottom-nav" aria-label="Navegação principal">
+        <button class="bottom-nav__tab bottom-nav__tab--active" data-nav="home" aria-label="Início" aria-current="page">
+          <span class="bottom-nav__icon-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+          <span class="bottom-nav__label">Início</span>
+        </button>
+        <button class="bottom-nav__tab" data-nav="montar" aria-label="Montar Look">
+          <span class="bottom-nav__icon-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>
+          <span class="bottom-nav__label">Montar</span>
+        </button>
+        <button class="bottom-nav__tab" data-nav="favoritos" aria-label="Favoritos">
+          <span class="bottom-nav__icon-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+          <span class="bottom-nav__label">Favoritos</span>
+        </button>
+        <button class="bottom-nav__tab" data-nav="perfil" aria-label="Perfil">
+          <span class="bottom-nav__icon-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+          <span class="bottom-nav__label">Perfil</span>
+        </button>
+      </nav>
+    </section>
+
+
+    <!-- ════════════════════════════════════
+         TELA 3 — PERFIL
+    ════════════════════════════════════ -->
+    <section class="screen"
+             id="screen-perfil"
+             data-screen="perfil"
+             aria-label="Perfil do usuário"
+             hidden>
+
+      <div class="status-bar" aria-hidden="true">
+        <span class="status-bar__time">9:41</span>
+        <div class="status-bar__icons">
+          <svg viewBox="0 0 18 12" width="18" height="12"><rect x="0" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="4.5" y="2" width="3" height="10" rx="1" fill="currentColor"/><rect x="9" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg>
+          <svg viewBox="0 0 25 13" width="25" height="13"><rect x=".5" y=".5" width="21" height="12" rx="3.5" stroke="currentColor" fill="none"/><rect x="2" y="2" width="15" height="9" rx="2" fill="currentColor"/><path d="M23 4.5v4a2 2 0 0 0 0-4z" fill="currentColor"/></svg>
+        </div>
+      </div>
+
+      <div class="screen__body">
+
+        <!-- Ações do topo -->
+        <div class="profile__topbar">
+          <div></div>
+          <div class="profile__topbar-actions">
+            <button class="icon-btn" type="button" aria-label="Configurações">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+            </button>
+            <button class="icon-btn" type="button" aria-label="Notificações">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Informações do perfil -->
+        <div class="profile__info">
+          <div class="avatar">
+            <img class="avatar__img"
+                 src="./assets/images/profile/Duda.jpg"
+                 alt="Foto de perfil de Duda Souza"
+                 width="92" height="92">
+            <button class="avatar__edit-btn" type="button" aria-label="Alterar foto de perfil">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>
+              </svg>
+            </button>
+          </div>
+          <h2 class="profile__name">Maria Souza</h2>
+          <p class="profile__username">@maria.souza</p>
+          <div class="style-chip" role="img" aria-label="Estilo: Casual e Street">
+            <span>Estilo: Casual · Street</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Estatísticas -->
+        <dl class="stats-row" aria-label="Estatísticas do perfil">
+          <div class="stats-row__item">
+            <dt class="stats-row__label">Looks</dt>
+            <dd class="stats-row__value">10</dd>
+          </div>
+          <div class="stats-row__item">
+            <dt class="stats-row__label">Peças</dt>
+            <dd class="stats-row__value">20</dd>
+          </div>
+          <div class="stats-row__item">
+            <dt class="stats-row__label">Favoritos</dt>
+            <dd class="stats-row__value">0</dd>
+          </div>
+        </dl>
+
+        <!-- Meu Closet -->
+        <div class="section-header">
+          <h3 class="section-header__title">Meu closet</h3>
+          <button class="section-header__link" type="button">Ver tudo</button>
+        </div>
+        <ul class="closet-grid" role="list" aria-label="Meu closet">
+          <li class="closet-item" role="listitem">
+            <span class="closet-item__icon" aria-hidden="true">👚</span>
+            <p class="closet-item__name">Partes de cima</p>
+            <p class="closet-item__count">10 peças</p>
+          </li>
+          <li class="closet-item" role="listitem">
+            <span class="closet-item__icon" aria-hidden="true">👖</span>
+            <p class="closet-item__name">Partes de baixo</p>
+            <p class="closet-item__count">8 peças</p>
+          </li>
+          <li class="closet-item" role="listitem">
+            <span class="closet-item__icon" aria-hidden="true">👗</span>
+            <p class="closet-item__name">Vestidos</p>
+            <p class="closet-item__count">0 peças</p>
+          </li>
+          <li class="closet-item" role="listitem">
+            <span class="closet-item__icon" aria-hidden="true">👟</span>
+            <p class="closet-item__name">Calçados</p>
+            <p class="closet-item__count">5 pares</p>
+          </li>
+        </ul>
+
+        <button class="btn btn--outline btn--full" type="button">Editar perfil</button>
+
+      </div>
+
+      <nav class="bottom-nav" aria-label="Navegação principal">
+        <button class="bottom-nav__tab" data-nav="home" aria-label="Início"><span class="bottom-nav__icon-wrap"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span><span class="bottom-nav__label">Início</span></button>
+        <button class="bottom-nav__tab" data-nav="montar" aria-label="Montar"><span class="bottom-nav__icon-wrap"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></span><span class="bottom-nav__label">Montar</span></button>
+        <button class="bottom-nav__tab" data-nav="favoritos" aria-label="Favoritos"><span class="bottom-nav__icon-wrap"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span><span class="bottom-nav__label">Favoritos</span></button>
+        <button class="bottom-nav__tab bottom-nav__tab--active" data-nav="perfil" aria-label="Perfil" aria-current="page"><span class="bottom-nav__icon-wrap"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="bottom-nav__label">Perfil</span></button>
+      </nav>
+    </section>
+
+
+    <!-- ════════════════════════════════════
+         TELA 4 — MONTAR LOOK
+    ════════════════════════════════════ -->
+    <section class="screen"
+             id="screen-montar"
+             data-screen="montar"
+             aria-label="Montar Look"
+             hidden>
+
+      <div class="status-bar" aria-hidden="true">
+        <span class="status-bar__time">9:41</span>
+        <div class="status-bar__icons">
+          <svg viewBox="0 0 18 12" width="18" height="12"><rect x="0" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="4.5" y="2" width="3" height="10" rx="1" fill="currentColor"/><rect x="9" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg>
+          <svg viewBox="0 0 25 13" width="25" height="13"><rect x=".5" y=".5" width="21" height="12" rx="3.5" stroke="currentColor" fill="none"/><rect x="2" y="2" width="15" height="9" rx="2" fill="currentColor"/></svg>
+        </div>
+      </div>
+
+      <div class="screen__body">
+
+        <!-- Header -->
+        <div class="montar__header">
+          <button class="back-btn" type="button" data-nav="home" aria-label="Voltar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <button class="icon-btn icon-btn--pink" type="button" aria-label="Adicionar aos favoritos" data-action="toggle-fav">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="montar__title">
+          <h2>Montar Look</h2>
+          <p>Selecione as peças para montar o look! ✨</p>
+        </div>
+
+        <!-- Modelo + ações -->
+        <div class="montar__stage">
+          <figure class="montar__model-frame">
+            <img class="montar__model-img"
+                 id="model-img"
+                 src="./assets/images/model/LookModelo.jpg"
+                 alt="Modelo exibindo o look atual"
+                 width="158" height="224">
+          </figure>
+          <div class="montar__actions">
+            <button class="montar__action-btn montar__action-btn--primary" type="button" aria-label="Salvar look">
+              <span class="montar__action-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                  <polyline points="17 21 17 13 7 13 7 21"/>
+                  <polyline points="7 3 7 8 15 8"/>
+                </svg>
+              </span>
+              <span class="montar__action-label">Salvar</span>
+            </button>
+            <button class="montar__action-btn" type="button" aria-label="Resetar look" data-action="reset-look">
+              <span class="montar__action-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <polyline points="1 4 1 10 7 10"/>
+                  <path d="M3.51 15a9 9 0 1 0 .49-3.52"/>
+                </svg>
+              </span>
+              <span class="montar__action-label">Resetar</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Parte de cima -->
+        <div class="section-header">
+          <h3 class="section-header__title section-header__title--sm">Parte de cima</h3>
+          <button class="section-header__link" type="button">Ver tudo</button>
+        </div>
+        <ul class="h-scroll h-scroll--clothing" role="listbox" aria-label="Selecionar parte de cima" data-clothing-group="top">
+          <li class="clothing-item clothing-item--selected" role="option" aria-selected="true"  data-img="assets/images/model/model-default.svg">
+            <div class="clothing-item__inner" style="background:hwb(0 84% 14%);" aria-hidden="true">
+              <img src="./assets/images/clothing/tops/BlusaModelo.jpg" alt="Blusa Modelo" width="80" height="80" loading="lazy">
+            </div>
+          </li>
+          <li class="clothing-item" role="option" aria-selected="false" data-img="assets/images/model/model-default.svg">
+            <div class="clothing-item__inner" style="background:#1C1C3A;" aria-hidden="true">
+              <img src="./assets/images/clothing/tops/Blusa2.jpg" alt="Top preto" width="80" height="80" loading="lazy">
+            </div>
+          </li>
+          <li class="clothing-item" role="option" aria-selected="false" data-img="assets/images/model/model-default.svg">
+            <div class="clothing-item__inner" style="background:#F0F0F0;" aria-hidden="true">
+              <img src="./assets/images/clothing/tops/Blusa3.jpg" alt="Jaqueta branca" width="60" height="60" loading="lazy">
+            </div>
+          </li>
+          <li class="clothing-item" role="option" aria-selected="false" data-img="assets/images/model/model-default.svg">
+            <div class="clothing-item__inner" style="background:#B0C8DF;" aria-hidden="true">
+              <img src="./assets/images/clothing/tops/Blusa4.jpg" alt="Camisa azul" width="60" height="60" loading="lazy">
+            </div>
+          </li>
+          <li class="clothing-item" role="option" aria-selected="false" data-img="assets/images/model/model-default.svg">
+            <div class="clothing-item__inner" style="background:#FFE0EA;" aria-hidden="true">
+              <img src="./assets/images/clothing/tops/Blusa1.jpg" alt="Blusa floral" width="60" height="60" loading="lazy">
+            </div>
+          </li>
+        </ul>
+
+        <!-- Parte de baixo -->
+        <div class="section-header">
+          <h3 class="section-header__title section-header__title--sm">Parte de baixo</h3>
+          <button class="section-header__link" type="button">Ver tudo</button>
+        </div>
+        <ul class="h-scroll h-scroll--clothing" role="listbox" aria-label="Selecionar parte de baixo" data-clothing-group="bottom" style="padding-bottom:20px;">
+          <li class="clothing-item clothing-item--selected" role="option" aria-selected="true" data-img="assets/images/model/model-default.svg">
+            <div class="clothing-item__inner" style="background:#7090C0;" aria-hidden="true">
+              <img src="./assets/images/clothing/bottoms/SaiaModelo.jpg" alt="Calça jeans" width="60" height="60" loading="lazy">
+            </div>
+          </li>
+          <li class="clothing-item" role="option" aria-selected="false" data-img="assets/images/model/model-default.svg">
+            <div class="clothing-item__inner" style="background:#2C2C2C;" aria-hidden="true">
+              <img src="./assets/images/clothing/bottoms/SaiaRosa.jpg" alt="Calça preta" width="60" height="60" loading="lazy">
+            </div>
+          </li>
+          <li class="clothing-item" role="option" aria-selected="false" data-img="assets/images/model/model-default.svg">
+            <div class="clothing-item__inner" style="background:#FFB6C1;" aria-hidden="true">
+              <img src="./assets/images/clothing/bottoms/SaiaBranca.jpg" alt="Saia rosa" width="60" height="60" loading="lazy">
+            </div>
+          </li>
+          <li class="clothing-item" role="option" aria-selected="false" data-img="assets/images/model/model-default.svg">
+            <div class="clothing-item__inner" style="background:#C8A878;" aria-hidden="true">
+              <img src="./assets/images/clothing/bottoms/ShortsBranco.jpg" alt="Calça bege" width="60" height="60" loading="lazy">
+            </div>
+          </li>
+          <li class="clothing-item" role="option" aria-selected="false" data-img="assets/images/model/model-default.svg">
+            <div class="clothing-item__inner" style="background:#E8E8E8;" aria-hidden="true">
+              <img src="./assets/images/clothing/bottoms/SaiaPrata.jpg" alt="Calça branca" width="60" height="60" loading="lazy">
+            </div>
+          </li>
+        </ul>
+
+      </div>
+
+      <nav class="bottom-nav" aria-label="Navegação principal">
+        <button class="bottom-nav__tab" data-nav="home" aria-label="Início"><span class="bottom-nav__icon-wrap"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span><span class="bottom-nav__label">Início</span></button>
+        <button class="bottom-nav__tab bottom-nav__tab--active" data-nav="montar" aria-label="Montar" aria-current="page"><span class="bottom-nav__icon-wrap"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></span><span class="bottom-nav__label">Montar</span></button>
+        <button class="bottom-nav__tab" data-nav="favoritos" aria-label="Favoritos"><span class="bottom-nav__icon-wrap"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span><span class="bottom-nav__label">Favoritos</span></button>
+        <button class="bottom-nav__tab" data-nav="perfil" aria-label="Perfil"><span class="bottom-nav__icon-wrap"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="bottom-nav__label">Perfil</span></button>
+      </nav>
+    </section>
+
+
+    <!-- ════════════════════════════════════
+         TELA 5 — FAVORITOS
+    ════════════════════════════════════ -->
+    <section class="screen"
+             id="screen-favoritos"
+             data-screen="favoritos"
+             aria-label="Looks e peças favoritos"
+             hidden>
+
+      <div class="status-bar" aria-hidden="true">
+        <span class="status-bar__time">9:41</span>
+        <div class="status-bar__icons">
+          <svg viewBox="0 0 18 12" width="18" height="12"><rect x="0" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="4.5" y="2" width="3" height="10" rx="1" fill="currentColor"/><rect x="9" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg>
+          <svg viewBox="0 0 25 13" width="25" height="13"><rect x=".5" y=".5" width="21" height="12" rx="3.5" stroke="currentColor" fill="none"/><rect x="2" y="2" width="15" height="9" rx="2" fill="currentColor"/></svg>
+        </div>
+      </div>
+
+      <div class="screen__body">
+        <!-- Header -->
+        <div class="fav__header">
+          <h2 class="fav__title">Favoritos</h2>
+          <svg class="fav__heart-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs" role="tablist" aria-label="Filtrar favoritos">
+          <button class="tabs__btn tabs__btn--active" role="tab" aria-selected="true"  aria-controls="tab-looks"  data-tab="looks">Looks</button>
+          <button class="tabs__btn" role="tab"             aria-selected="false" aria-controls="tab-pecas"  data-tab="pecas">Peças</button>
+        </div>
+
+        <!-- Tab: Looks -->
+        <ul class="fav-grid" id="tab-looks" role="tabpanel" aria-label="Looks favoritos">
+          <li class="fav-card" role="listitem">
+            <img class="fav-card__img" src="./assets/images/favorites/Fav1.jpg" alt="Look favorito 1" loading="lazy" width="162" height="200">
+            <button class="fav-card__heart" type="button" aria-label="Remover dos favoritos" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+          </li>
+          <li class="fav-card" role="listitem">
+            <img class="fav-card__img" src="./assets/images/favorites/Fav2.jpg" alt="Look favorito 2" loading="lazy" width="162" height="200">
+            <button class="fav-card__heart" type="button" aria-label="Remover dos favoritos" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+          </li>
+          <li class="fav-card" role="listitem">
+            <img class="fav-card__img" src="./assets/images/favorites/Fav3.jpg" alt="Look favorito 3" loading="lazy" width="162" height="200">
+            <button class="fav-card__heart" type="button" aria-label="Remover dos favoritos" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+          </li>
+          <li class="fav-card" role="listitem">
+            <img class="fav-card__img" src="./assets/images/favorites/Fav4.jpg" alt="Look favorito 4" loading="lazy" width="162" height="200">
+            <button class="fav-card__heart" type="button" aria-label="Remover dos favoritos" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+          </li>
+        </ul>
+
+        <!-- Tab: Peças (oculto por default) -->
+        <ul class="fav-grid" id="tab-pecas" role="tabpanel" aria-label="Peças favoritas" hidden>
+          <!-- Conteúdo preenchido quando disponível -->
+          <li style="grid-column:1/-1;text-align:center;padding:32px 0;color:var(--color-text-tertiary);font-size:14px;">
+            Nenhuma peça favoritada ainda.
+          </li>
+        </ul>
+
+      </div>
+
+      <nav class="bottom-nav" aria-label="Navegação principal">
+        <button class="bottom-nav__tab" data-nav="home" aria-label="Início"><span class="bottom-nav__icon-wrap"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span><span class="bottom-nav__label">Início</span></button>
+        <button class="bottom-nav__tab" data-nav="montar" aria-label="Montar"><span class="bottom-nav__icon-wrap"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></span><span class="bottom-nav__label">Montar</span></button>
+        <button class="bottom-nav__tab bottom-nav__tab--active" data-nav="favoritos" aria-label="Favoritos" aria-current="page"><span class="bottom-nav__icon-wrap"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span><span class="bottom-nav__label">Favoritos</span></button>
+        <button class="bottom-nav__tab" data-nav="perfil" aria-label="Perfil"><span class="bottom-nav__icon-wrap"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="bottom-nav__label">Perfil</span></button>
+      </nav>
+    </section>
+
+  </div><!-- .phone-frame -->
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
